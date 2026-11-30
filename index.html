@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="assets/images/jcsmptext.ico">
+    <title>JC SMP</title>
+    <style>
+        @font-face {
+            font-family: 'mcfont';
+            src: url('assets/fonts/regular.otf') format('opentype');
+        }
+
+        @font-face {
+            font-family: 'mcbig';
+            src: url('assets/fonts/big.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'mcfont';
+            font-weight: bold;
+            src: url('assets/fonts/bold.otf') format('opentype');
+        }
+
+        @font-face {
+            font-family: 'mcfont';
+            font-style: italic;
+            src: url('assets/fonts/italic.otf') format('opentype');
+        }
+
+        @font-face {
+            font-family: 'mcfont';
+            font-style: italic;
+            font-weight: bold;
+            src: url('assets/fonts/boldItalic.otf') format('opentype');
+        }
+
+        @keyframes liftup {
+            0% {
+                transform: translateY(20px) scale(0.95);
+                opacity: 0;
+                filter: blur(5px);
+            }
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+                filter: blur(0px);
+            }
+        }
+
+        body {
+            background-image: url('assets/images/bg.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+            font-family: 'mcfont', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            margin: 5px;
+        }
+
+        p {
+            font-size: 1.2em;
+            margin: 5px;
+        }
+      
+      	a {
+          	font-weight: bold;
+          	text-decoration: none;
+          	color: white;
+            transition-duration: 0.5s;
+        }
+      
+      	.container a:hover {
+      		color: #ffffffb0;
+      	}
+
+        .spacer {
+            margin: 20px;
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 10px;
+            width: 50%;
+            margin: 20px auto;
+            color: white;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            animation: liftup 0.5s 0.15s cubic-bezier(0.42, 0, 0.19, 1) both;
+        }
+
+        .buttoncontainer {
+            display: flex;
+            flex-direction: row;
+            width: fit-content;
+            margin: 0 auto;
+            padding: 0;
+            gap: 15px;
+        }
+
+        .playercount {
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            color:#fff;
+            border-radius: 15px;
+            padding: 10px;
+            display: flex;
+            flex-direction: row;
+            gap: 5px;
+            justify-content: center;
+            align-items: center;
+            width: fit-content;
+            margin: 0 auto;
+            animation: liftup 0.5s 0.1s cubic-bezier(0.42, 0, 0.19, 1) both;
+        }
+
+        .playercount img {
+            height: 1em;
+            width: auto;
+            flex-shrink: 0;
+            image-rendering: pixelated;
+        }
+
+        .discord {
+            background-color: #5865F2;
+            color:#fff;
+            border-radius: 15px;
+            padding: 10px;
+            display: flex;
+            flex-direction: row;
+            gap: 5px;
+            justify-content: center;
+            align-items: center;
+            width: fit-content;
+            margin: 0 auto;
+            animation: liftup 0.5s 0.1s cubic-bezier(0.42, 0, 0.19, 1) backwards;
+            transition: all 0.2s cubic-bezier(0.42, 0, 0.19, 1);
+            text-decoration: none;
+        }
+
+        .discord img {
+            height: 2em;
+            width: auto;
+            flex-shrink: 0;
+            image-rendering: pixelated;
+        }
+
+        .discord:hover {
+            transform: scale(1.1);
+        }
+
+        .discord:active {
+            transform: scale(1);
+        }
+      
+      	.title {
+          	animation: liftup 0.5s cubic-bezier(0.42, 0, 0.19, 1) both;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 50px 0;
+      	}
+      
+        .title-image {
+            position: relative;
+            width: fit-content;
+            max-width: 80%;
+        }
+
+        .title-image img {
+            display: block;
+            margin: 0 auto;
+            max-width: 60%;
+      	}
+
+        .splash {
+            width: 60%;
+            text-align: center;
+            font-size: 1.5em;
+            color: #FFFF55;
+            z-index: 100;
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            transform: rotate(-12deg) scale(var(--scale, 1));;
+        }
+
+        .splash p {
+            margin: 0;
+        }
+
+        #splashText {
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .mapBtn {
+            background-color: rgba(46, 205, 25, 0.6);
+            backdrop-filter: blur(20px);
+            color:#fff;
+            border-radius: 15px;
+            padding: 10px;
+            display: flex;
+            flex-direction: row;
+            gap: 5px;
+            justify-content: center;
+            align-items: center;
+            width: fit-content;
+            margin: 0 auto;
+            animation: liftup 0.5s 0.1s cubic-bezier(0.42, 0, 0.19, 1) backwards;
+            transition: all 0.2s cubic-bezier(0.42, 0, 0.19, 1);
+            text-decoration: none;
+        }
+
+        .mapBtn img {
+            height: 2em;
+            width: auto;
+            flex-shrink: 0;
+            image-rendering: pixelated;
+        }
+
+        .mapBtn:hover {
+            transform: scale(1.1);
+        }
+
+        .mapBtn:active {
+            transform: scale(1);
+        }
+
+        .bottomsticky {
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            padding: 10px;
+            animation: liftup 0.5s 0.2s cubic-bezier(0.42, 0, 0.19, 1) both;
+        }
+        
+        .bottomsticky img {
+            height: 1.2em;
+            width: auto;
+            flex-shrink: 0;
+            image-rendering: pixelated;
+        }
+
+        .ip {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .ip:hover {
+            color: #73c2ff;
+        }
+
+        .ip.copied {
+            color: #73c2ff;
+        }
+
+        .hint {
+            color: #ffffffb0
+        }
+
+        .map {
+            display: block;
+            aspect-ratio: 2 / 1;
+            margin: 0 auto;
+            width: 45%;
+            height: auto;
+            border: none;
+            border-radius: 15px;
+            transition: all 0.2s cubic-bezier(0.42, 0, 0.19, 1);
+            animation: liftup 0.5s 0.2s cubic-bezier(0.42, 0, 0.19, 1) backwards;
+        }
+
+        @media (max-width: 720px) {
+            .buttoncontainer {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .container {
+                width: 85%;
+                margin-top: 5px;
+            }
+
+            .map {
+                width: 85%;
+                aspect-ratio: 1 / 1;
+            }
+
+            .map:hover {
+                width: 85%;
+            }
+          
+          	.title {
+            	padding: 25px 0;
+          	}
+          
+            .title-image {
+                max-width: 85%;
+            }
+
+            .title-image img {
+                max-width: 85%;
+            }
+
+            .splash {
+                font-size: 0.8em;
+                transform: rotate(-12deg) scale(var(--scale));;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+  	<div class="title">
+        <div class="title-image">
+            <img src="assets/images/title.png">
+            <div class="splash" id="splash">
+                <p><span id="splashText">Now with 100% more Maxims!</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="buttoncontainer">
+        <div class="playercount">
+            <img src="assets/images/ping.png" id="pingdisplayer">
+            <p id="playercount">...</p>
+        </div>
+        <a href="https://discord.gg/du9fJAm3WZ" class="discord">
+            <img src="assets/images/discord.png">
+            <p>Join the Discord</p>
+        </a>
+        <a href="https://map.jcsmp.net" class="mapBtn" id="mapBtn">
+            <img src="assets/images/map.png">
+            <p>Live Map</p>
+        </a>
+    </div>
+    <div class="container">
+        <h2>What is this?</h2>
+        <p>This is the unofficial Junior College Minecraft Server</p>
+        <div class="spacer"></div>
+        <h2>Who runs the server?</h2>
+      <p>The server is currently run by matteoduda, a student at JC and member of <a href="https://kavallieri.github.io/">Kavallieri Hack Club</a></p>
+        <div class="spacer"></div>
+        <h2>Enough yapping, how do I join the server?</h2>
+        <p>All you need to do is press the "Add Server" button in the Multiplayer tab, and enter the IP address
+    (<span class="ip" id="ip" title="Click to copy"><b>play.jcsmp.net</b></span>) <span class="hint"><- click to copy</span></p>
+      <p class="hint" style="font-weight:bold;">Make sure your Minecraft version is 26.3!</p>
+    </div>
+    <iframe src="https://map.jcsmp.net" class="map" id="map"></iframe>
+    <footer class="bottomsticky">
+        <p>made with</p>
+        <img src="assets/images/heart.png">
+        <p>by matteo</p>
+    </footer>
+
+<script>
+    const pc = document.getElementById('playercount');
+    const pingu = document.getElementById('pingdisplayer');
+
+    async function updateStatus() {
+        try {
+            const r = await fetch("https://api.mcstatus.io/v2/status/java/play.jcsmp.net");
+            const s = await r.json();
+
+            if (!s.online) {
+                pc.textContent = 'Server offline';
+                pingu.src = "assets/images/no_ping.png";
+            } else if (s.players.online === 0) {
+                pc.textContent = "Nobody's online...";
+                pingu.src = "assets/images/ping.png";
+            } else {
+                pc.textContent = `${s.players.online}/${s.players.max} players`;
+                pingu.src = "assets/images/ping.png";
+            }
+        } catch (err) {
+            pc.textContent = 'Status unavailable';
+            console.error('Status fetch failed:', err);
+        }
+    }
+
+    updateStatus();
+    setInterval(updateStatus, 5000);
+
+    const ip = document.getElementById('ip');
+    const originalHTML = ip.innerHTML;
+    const ipText = ip.textContent;
+
+    ip.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(ipText);
+            ip.innerHTML = '<b>Copied!</b>';
+            ip.classList.add('copied');
+            setTimeout(() => {
+                ip.innerHTML = originalHTML;
+                ip.classList.remove('copied');
+            }, 1500);
+        } catch (err) {
+            console.error('Copy failed:', err);
+        }
+    });
+</script>
+<script src="script.js"></script>
+</body>
+</html>
