@@ -10,7 +10,7 @@ function animate(time) {
     requestAnimationFrame(animate);
 }
 
-const splashes = ['Always worth it!','Now with 100% more Maxims!','Sponsored by G.F. Abela!','Better every day!','Debo was here']
+const splashes = ['Always worth it!','Now with 100% more Maxims!','Sponsored by G.F. Abela!','Better every day!','Debo was here','Xummiemu approved!','NOT affiliated with servizz.gov!',"We're going to Kemmuna!"]
 splashText.innerText = splashes[Math.floor(Math.random() * splashes.length)];
 
 requestAnimationFrame(animate);
