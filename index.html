@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="assets/images/jcsmptext.ico">
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
     <title>JC SMP</title>
     <style>
         @font-face {
@@ -67,6 +67,7 @@
         p {
             font-size: 1.2em;
             margin: 5px;
+            transition-duration: 0.5s;
         }
       
       	a {
@@ -93,16 +94,18 @@
             color: white;
             text-align: center;
             backdrop-filter: blur(20px);
-            animation: liftup 0.5s 0.15s cubic-bezier(0.42, 0, 0.19, 1) both;
+            animation: liftup 0.5s 0.15s cubic-bezier(0.42, 0, 0.19, 1) backwards;
+            transition: all 1s cubic-bezier(0.42, 0, 0.19, 1.5);
         }
 
         .buttoncontainer {
             display: flex;
             flex-direction: row;
-            width: fit-content;
+            max-width: fit-content;
             margin: 0 auto;
             padding: 0;
             gap: 15px;
+            transition: all 1s cubic-bezier(0.42, 0, 0.19, 1.5);
         }
 
         .playercount {
@@ -161,7 +164,7 @@
         }
       
       	.title {
-          	animation: liftup 0.5s cubic-bezier(0.42, 0, 0.19, 1) both;
+          	animation: liftup 0.5s cubic-bezier(0.42, 0, 0.19, 1) backwards;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -179,6 +182,7 @@
             display: block;
             margin: 0 auto;
             max-width: 60%;
+            transition: all 1s cubic-bezier(0.42, 0, 0.19, 1.5);
       	}
 
         .splash {
@@ -215,7 +219,7 @@
             align-items: center;
             width: fit-content;
             margin: 0 auto;
-            animation: liftup 0.5s 0.1s cubic-bezier(0.42, 0, 0.19, 1) backwards;
+            animation: liftup 0.5s 0.15s cubic-bezier(0.42, 0, 0.19, 1) backwards;
             transition: all 0.2s cubic-bezier(0.42, 0, 0.19, 1);
             text-decoration: none;
         }
@@ -231,8 +235,34 @@
             transform: scale(1.1);
         }
 
-        .mapBtn:active {
-            transform: scale(1);
+
+        .rules {
+            background-color: rgba(247, 114, 5, 0.6);
+            backdrop-filter: blur(20px);
+            color:#fff;
+            border-radius: 15px;
+            padding: 10px;
+            display: flex;
+            flex-direction: row;
+            gap: 5px;
+            justify-content: center;
+            align-items: center;
+            width: fit-content;
+            margin: 0 auto;
+            animation: liftup 0.5s 0.2s cubic-bezier(0.42, 0, 0.19, 1) backwards;
+            transition: all 0.2s cubic-bezier(0.42, 0, 0.19, 1);
+            text-decoration: none;
+        }
+
+        .rules img {
+            height: 2em;
+            width: auto;
+            flex-shrink: 0;
+            image-rendering: pixelated;
+        }
+
+        .rules:hover {
+            transform: scale(1.1);
         }
 
         .bottomsticky {
@@ -279,7 +309,7 @@
             height: auto;
             border: none;
             border-radius: 15px;
-            transition: all 0.2s cubic-bezier(0.42, 0, 0.19, 1);
+            transition: all 1s cubic-bezier(0.42, 0, 0.19, 1.5);
             animation: liftup 0.5s 0.2s cubic-bezier(0.42, 0, 0.19, 1) backwards;
         }
 
@@ -295,12 +325,8 @@
             }
 
             .map {
-                width: 85%;
+                width: 88%;
                 aspect-ratio: 1 / 1;
-            }
-
-            .map:hover {
-                width: 85%;
             }
           
           	.title {
@@ -343,9 +369,13 @@
             <img src="assets/images/discord.png">
             <p>Join the Discord</p>
         </a>
-        <a href="https://map.jcsmp.net" class="mapBtn" id="mapBtn">
+        <a href="https://jcsmp.net/map" class="mapBtn" id="mapBtn">
             <img src="assets/images/map.png">
             <p>Live Map</p>
+        </a>
+        <a href="https://jcsmp.net/rules" class="rules">
+            <img src="assets/images/writable_book.png">
+            <p>Rules</p>
         </a>
     </div>
     <div class="container">
@@ -360,7 +390,7 @@
     (<span class="ip" id="ip" title="Click to copy"><b>play.jcsmp.net</b></span>) <span class="hint"><- click to copy</span></p>
       <p class="hint" style="font-weight:bold;">Make sure your Minecraft version is 26.3!</p>
     </div>
-    <iframe src="https://map.jcsmp.net" class="map" id="map"></iframe>
+    <iframe src="https://jcsmp.net/map" class="map" id="map"></iframe>
     <footer class="bottomsticky">
         <p>made with</p>
         <img src="assets/images/heart.png">
