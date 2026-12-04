@@ -3,36 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
     <title>JC SMP</title>
     <style>
         @font-face {
             font-family: 'mcfont';
-            src: url('assets/fonts/regular.otf') format('opentype');
+            src: url('/assets/fonts/regular.otf') format('opentype');
         }
 
         @font-face {
             font-family: 'mcbig';
-            src: url('assets/fonts/big.ttf') format('truetype');
+            src: url('/assets/fonts/big.ttf') format('truetype');
         }
 
         @font-face {
             font-family: 'mcfont';
             font-weight: bold;
-            src: url('assets/fonts/bold.otf') format('opentype');
+            src: url('/assets/fonts/bold.otf') format('opentype');
         }
 
         @font-face {
             font-family: 'mcfont';
             font-style: italic;
-            src: url('assets/fonts/italic.otf') format('opentype');
+            src: url('/assets/fonts/italic.otf') format('opentype');
         }
 
         @font-face {
             font-family: 'mcfont';
             font-style: italic;
             font-weight: bold;
-            src: url('assets/fonts/boldItalic.otf') format('opentype');
+            src: url('/assets/fonts/boldItalic.otf') format('opentype');
         }
 
         @keyframes liftup {
@@ -49,7 +49,7 @@
         }
 
         body {
-            background-image: url('assets/images/bg.jpg');
+            background-image: url('/assets/images/bg.jpg');
             background-repeat: no-repeat;
             background-size: cover;
             background-attachment: fixed;
@@ -353,7 +353,7 @@
 <body>
   	<div class="title">
         <div class="title-image">
-            <img src="assets/images/titleRules.png">
+            <img src="/assets/images/titleRules.png">
             <div class="splash" id="splash">
                 <p><span id="splashText">Now with 100% more Maxims!</span></p>
             </div>
@@ -362,19 +362,19 @@
 
     <div class="buttoncontainer">
         <div class="playercount">
-            <img src="assets/images/ping.png" id="pingdisplayer">
+            <img src="/assets/images/ping.png" id="pingdisplayer">
             <p id="playercount">...</p>
         </div>
         <a href="https://discord.gg/du9fJAm3WZ" class="discord">
-            <img src="assets/images/discord.png">
+            <img src="/assets/images/discord.png">
             <p>Join the Discord</p>
         </a>
         <a href="https://jcsmp.net/map" class="mapBtn">
-            <img src="assets/images/map.png">
+            <img src="/assets/images/map.png">
             <p>Live Map</p>
         </a>
         <a href="https://jcsmp.net" class="rules">
-            <img src="assets/images/writable_book.png">
+            <img src="/assets/images/writable_book.png">
             <p>Go back</p>
         </a>
     </div>
@@ -386,56 +386,9 @@
     </div>
     <footer class="bottomsticky">
         <p>made with</p>
-        <img src="assets/images/heart.png">
+        <img src="/assets/images/heart.png">
         <p>by matteo</p>
     </footer>
-
-<script>
-    const pc = document.getElementById('playercount');
-    const pingu = document.getElementById('pingdisplayer');
-
-    async function updateStatus() {
-        try {
-            const r = await fetch("https://api.mcstatus.io/v2/status/java/play.jcsmp.net");
-            const s = await r.json();
-
-            if (!s.online) {
-                pc.textContent = 'Server offline';
-                pingu.src = "assets/images/no_ping.png";
-            } else if (s.players.online === 0) {
-                pc.textContent = "Nobody's online...";
-                pingu.src = "assets/images/ping.png";
-            } else {
-                pc.textContent = `${s.players.online}/${s.players.max} players`;
-                pingu.src = "assets/images/ping.png";
-            }
-        } catch (err) {
-            pc.textContent = 'Status unavailable';
-            console.error('Status fetch failed:', err);
-        }
-    }
-
-    updateStatus();
-    setInterval(updateStatus, 5000);
-
-    const ip = document.getElementById('ip');
-    const originalHTML = ip.innerHTML;
-    const ipText = ip.textContent;
-
-    ip.addEventListener('click', async () => {
-        try {
-            await navigator.clipboard.writeText(ipText);
-            ip.innerHTML = '<b>Copied!</b>';
-            ip.classList.add('copied');
-            setTimeout(() => {
-                ip.innerHTML = originalHTML;
-                ip.classList.remove('copied');
-            }, 1500);
-        } catch (err) {
-            console.error('Copy failed:', err);
-        }
-    });
-</script>
-<script src="script.js"></script>
+<script src="../script.js"></script>
 </body>
 </html>
