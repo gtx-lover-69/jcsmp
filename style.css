@@ -151,8 +151,8 @@ a {
     transform: scale(1.1);
 }
 
-.discord:active {
-    transform: scale(1);
+.discord:focus {
+    transform: scale(1.1);
 }
 
 .title {
@@ -227,6 +227,10 @@ a {
     transform: scale(1.1);
 }
 
+.mapBtn:focus {
+    transform: scale(1.1);
+}
+
 
 .rules {
     background-color: rgb(221, 85, 36);
@@ -254,6 +258,10 @@ a {
 }
 
 .rules:hover {
+    transform: scale(1.1);
+}
+
+.rules:focus {
     transform: scale(1.1);
 }
 
