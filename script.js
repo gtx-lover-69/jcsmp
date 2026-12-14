@@ -10,8 +10,11 @@ function animate(time) {
     requestAnimationFrame(animate);
 }
 
-const splashes = ['Always worth it!','Now with 100% more Maxims!','Sponsored by G.F. Abela!','Better every day!','Debo was here','Xummiemu approved!','NOT affiliated with servizz.gov!',"We're going to Kemmuna!"]
+const splashes = ['Always worth it!','Now with 100% more Maxims!','Sponsored by G.F. Abela!','Better every day!','Debo was here','Xummiemu approved!','NOT affiliated with servizz.gov!',"We're going to Kemmuna!",'Thirty Two!','Open Source!']
 splashText.innerText = splashes[Math.floor(Math.random() * splashes.length)];
+if (splashText.innerText == "Open Source!") {
+    splashText.innerHTML = "<a href='https://github.com/gtx-lover-69/jcsmp/' style='font-size: 1.1em; color: #FFFF55; font-weight: normal;'>Open Source!</a>"
+}
 
 requestAnimationFrame(animate);
 
