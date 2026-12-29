@@ -62,3 +62,32 @@ ip.addEventListener('click', async () => {
         console.error('Copy failed:', err);
     }
 });
+
+const submitBtn = document.getElementById('submitBtn');
+const form = document.getElementById('form');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: formData
+        });
+
+        if (!response.ok) {
+            throw new Error('Form submission failed');
+        }
+
+        submitBtn.textContent = 'Thank you!';
+    } catch (err) {
+        console.error('Form submission failed:', err);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Try again';
+    }
+});

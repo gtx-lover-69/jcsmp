@@ -274,7 +274,7 @@ a {
     align-items: center;
     color: #fff;
     padding: 10px;
-    animation: liftup 0.5s 0.2s cubic-bezier(0.42, 0, 0.19, 1) both;
+    animation: liftup 0.5s 0.4s cubic-bezier(0.42, 0, 0.19, 1) both;
 }
 
 .bottomsticky img {
@@ -311,6 +311,64 @@ a {
     border-radius: 15px;
     animation: liftup 0.5s 0.2s cubic-bezier(0.42, 0, 0.19, 1) backwards;
 }
+
+form {
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    margin: 0 auto;
+    color: white;
+    gap: 5px;
+}
+
+.form-item {
+    box-sizing: border-box;
+    border: none;
+    border-radius: 15px;
+    padding: 10px;
+    font-family: 'mcfont';
+    margin-bottom: 10px;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(20px);
+    color: white;
+}
+
+.form-submit {
+    background-color: #008df8;
+    color: white;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 15px;
+    padding: 10px;
+    display: flex;
+    flex-direction: row;
+    width: fit-content;
+    margin: 0 auto;
+    gap: 5px;
+    font-family: 'mcfont';
+    font-weight: bold;
+    animation: liftup 0.5s 0.25s cubic-bezier(0.42, 0, 0.19, 1) backwards;
+    transition: all 0.2s cubic-bezier(0.42, 0, 0.19, 1);
+    font-size: medium;
+    align-items: center;
+}
+
+.form-submit:hover {
+    transform: scale(1.1);
+}
+
+.form-submit img {
+    height: 1.6em;
+    width: auto;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+}
+
+textarea {
+    width: 100%;
+    resize: none;
+}
+
 
 @media (max-width: 720px) {
     .buttoncontainer {

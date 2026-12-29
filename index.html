@@ -36,6 +36,7 @@
             <p>Rules</p>
         </a>
     </div>
+
     <div class="container">
         <h2>The Junior College Server</h2>
         <p>Welcome to the (un)official G.F. Abela Junior College Minecraft Server!</p>
@@ -49,19 +50,28 @@
       <p class="hint" style="font-weight:bold;">Make sure your Minecraft version is 26.3!</p>
     </div>
     <iframe src="https://jcsmp.net/map" class="map" id="map"></iframe>
+
+    <div class="spacer"></div>
+
+    <form action="https://api.web3forms.com/submit" method="POST" id="form">
+        <input type="hidden" name="access_key" value="54fabf71-4118-4912-96a6-136857086020">
+        <label for="name">Name *</label>
+        <input type="text" name="name" class="form-item" id='name' required>
+        <label for="email">E-mail address *</label>
+        <input type="email" name="email" class="form-item" id='email'required>
+        <label for="message">Message *</label>
+        <textarea name="message" class="form-item" id='message' required></textarea>
+        <button type="submit" class="form-submit" id="submitBtn">
+            <img src="assets/images/fox_spawn_egg.png">
+            Submit!
+        </button>
+    </form>
+
     <footer class="bottomsticky">
         <p>made with</p>
         <img src="/assets/images/heart.png">
         <p>by matteo</p>
     </footer>
-
-    <form id="contact">
-        <input type="email" name="email" placeholder="Your email" required>
-        <textarea name="message" placeholder="Message" required></textarea>
-        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-        <button type="submit">Send</button>
-        <p id="status"></p>
-    </form>
 <script src="script.js"></script>
 </body>
 </html>
